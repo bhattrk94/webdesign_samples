@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life4orceTouch | Restorative BodyWork Philadelphia</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #115e59;
+            --primary-hover: #134e4a;
+            --secondary: #b45309;
+            --secondary-hover: #92400e;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --accent-bg: #f0fdfa;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .announcement-bar a {
+            color: white;
+            text-decoration: underline;
+            margin-left: 5px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--secondary);
+            font-weight: 400;
+            font-size: 1rem;
+            display: block;
+            margin-top: -4px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-phone {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-secondary:hover {
+            background-color: var(--accent-bg);
+        }
+
+        /* Global Structural Sections */
+        section {
+            padding: 80px 5%;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--accent-bg) 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+        .social-proof-micro {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-proof-micro i {
+            color: #fbbf24;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        /* Visual Placeholder Box simulating clean UX asset styling */
+        .image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background-color: #e5e7eb;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: var(--light);
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(17,94,89,0.1);
+        }
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .pricing-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            color: #4b5563;
+        }
+        .pricing-card ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-card ul li i {
+            color: var(--primary);
+        }
+
+        /* Services Tabs Feature */
+        .tabs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .tabs-menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+            background: var(--accent-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        /* Bio Section */
+        .bio {
+            background-color: white;
+        }
+        .bio-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .bio-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        .bio-text {
+            flex: 1.5;
+            min-width: 300px;
+        }
+        .bio-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .bio-text p {
+            margin-bottom: 15px;
+            color: #4b5563;
+        }
+
+        /* Testimonials Slider/Grid Layout */
+        .testimonials {
+            background-color: var(--light);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+        .client-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Resources Hub */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .resource-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        .resource-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        .resource-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .resource-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Bottom Sticky CTA Pre-footer banner */
+        .cta-banner {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .cta-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .cta-banner p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .cta-banner .btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        .cta-banner .btn:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        /* Footer Layout */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            padding: 60px 5% 30px 5%;
+            font-size: 0.9rem;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .footer-socials a {
+            color: white;
+            font-size: 1.3rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #374151;
+            padding-top: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .tab-content.active {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+        🔥 Special Offer: Buy 2 Massages and SAVE $30 Off Your 3rd Visit! 
+        <a href="#pricing">Book Your Appointment Now</a>
+    </div>
+
+    <!-- 2. Navigation Header -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            Life4orceTouch
+            <span>Restorative BodyWork</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Rates & Packages</a></li>
+            <li><a href="#about">About Frank</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="tel:2672530197" class="nav-phone"><i class="fa fa-phone"></i> (267) 253-0197</a></li>
+            <li><a href="#pricing" class="btn btn-primary">Book Appointment</a></li>
+        </ul>
+    </header>
+
+    <!-- 3. Hero Section Area -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Restorative Bodywork For Your Busy, Active Lifestyle.</h1>
+            <p>Award-winning, tailored massage therapies in Philadelphia to eliminate structural pain, deep muscle stress, and restore your peak flexibility. Proudly serving your health journey since 2009.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn btn-primary">Schedule Your Session</a>
+                <a href="#services" class="btn btn-secondary">Explore Services</a>
+            </div>
+            <div class="social-proof-micro">
+                <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <span>Rated 5 Stars on Yelp (80+ Reviews) | PHL17 Top Spot Winner</span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- Representing optimized primary graphical layout content visually -->
+            <div class="image-placeholder">
+                <i class="fa fa-spa"></i>
+                <p>Professional Therapy Environment</p>
+                <small style="margin-top: 10px; font-style: italic;">Certified Medical & Massage Workspace</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Flat-Rate Pricing Hook -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>One Flat Price. No Hidden Upcharges.</h2>
+            <p>Unlike ordinary commercial spas, we do not upcharge for specialized modalities. Choose your session length; your therapist integrates exactly what your muscles require.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div>
+                    <h3>60-Minute Custom Session</h3>
+                    <div class="price">$145<span>/session</span></div>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Completely customized therapy</li>
+                        <li><i class="fa fa-check"></i> Deep Tissue or Myofascial</li>
+                        <li><i class="fa fa-check"></i> Hot Stones included if needed</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn btn-secondary">Book 1 Hour</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="badge">Best Value Choice</div>
+                <div>
+                    <h3>90-Minute Integrated Session</h3>
+                    <div class="price">$170<span>/session</span></div>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Recommended for chronic pain</li>
+                        <li><i class="fa fa-check"></i> Full targeted structural integration</li>
+                        <li><i class="fa fa-check"></i> Maximizes muscle recovery time</li>
+                        <li><i class="fa fa-check"></i> Out-calls available (+$55)</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn btn-primary">Book 1.5 Hours</a>
+            </div>
+            <div class="pricing-card">
+                <div>
+                    <h3>Multi-Session Bundle</h3>
+                    <div class="price">Save $30<span> on 3rd visit</span></div>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Ideal for systematic therapy</li>
+                        <li><i class="fa fa-check"></i> Maintains continuous mobility</li>
+                        <li><i class="fa fa-check"></i> Perfect health maintenance gift</li>
+                    </ul>
+                </div>
+                <a href="#" class="btn btn-secondary">Save on Bundles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Modalities Showcase Grid -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Tailored Protocols for Your Unique Recovery Needs</h2>
+            <p>Select a category below to explore how our clinical expertise and dynamic bodywork methods get you back to painless movement.</p>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs-menu">
+                <button class="tab-btn active" onclick="switchTab(event, 'clinical')">Clinical & Deep Tissues</button>
+                <button class="tab-btn" onclick="switchTab(event, 'stretching')">Stretching & Energy</button>
+                <button class="tab-btn" onclick="switchTab(event, 'specialty')">Specialty Healing</button>
+            </div>
+            
+            <div id="clinical" class="tab-content active">
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-dumbbell"></i> Deep Tissue & Trigger Point</h3>
+                    <p>Eliminates deep knots, breaks up restrictive scar tissues, and completely releases intense structural tension patterns.</p>
+                </div>
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-compress-alt"></i> Myofascial Release</h3>
+                    <p>Sustained pressure into the myofascial connective tissue restrictions to eliminate persistent chronic pain patterns.</p>
+                </div>
+            </div>
+
+            <div id="stretching" class="tab-content">
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-child"></i> Thai Yoga Massage</h3>
+                    <p>Rigorous, highly energizing, and performed fully clothed. Incorporates customized passive yoga stretches and compressions.</p>
+                </div>
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-bolt"></i> Shiatsu & Reiki Integration</h3>
+                    <p>Addresses natural energetic blockages across structural points to balance psychological stress and structural fatigue.</p>
+                </div>
+            </div>
+
+            <div id="specialty" class="tab-content">
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-circle"></i> Cupping Therapy</h3>
+                    <p>Uses local negative suction pressure to dramatically stimulate localized tissue blood circulation and cellular cleansing.</p>
+                </div>
+                <div class="service-feature-card">
+                    <h3><i class="fa fa-fire"></i> Hot Stone Massage</h3>
+                    <p>Smooth heated stones dissolve localized stress inside hyper-toned muscle bands without requiring uncomfortable deep friction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Trust & Professional Bio Section -->
+    <section class="bio" id="about">
+        <div class="bio-container">
+            <div class="bio-image">
+                <div class="image-placeholder" style="height: 350px;">
+                    <i class="fa fa-user-md"></i>
+                    <p>Frank, LMT, BCTMB</p>
+                    <small>Board Certified Massage Therapist</small>
+                </div>
+            </div>
+            <div class="bio-text">
+                <h3>Meet Frank, Your Dedicated Healing Partner</h3>
+                <p><strong>Nationally Board Certified Professional Massage Therapist since 2009.</strong> Frank specializes in seamlessly synthesizing clinical structural depth (such as Myofascial Release and Targeted Deep Tissue) alongside centuries-old Eastern therapeutic systems (Thai Bodywork, Shiatsu, and Reflexology).</p>
+                <p>Whether you are an elite training athlete, a busy desk professional dealing with postural stress, or an individual recovering from a complex persistent structural injury, Frank crafts precise sessions centered explicitly on long-term mobility recovery.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Social Proof Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>What Our Clients Say</h2>
+            <p>Real experiences from neighbors, athletes, and working professionals located around Philadelphia and the Main Line area.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                <p>"An extraordinary experience. He is a very knowledgeable, caring, and thorough professional. It was clear that his work is focused primarily on his client's structural needs."</p>
+                <div class="client-name">- David K., Philadelphia</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                <p>"Frank has completely transformed how I manage my lower back stiffness. The integrated 90-minute session using hot stones and cupping is an absolute lifesaver."</p>
+                <div class="client-name">- Sarah M., Wynnewood</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Resource & Education Hub Section -->
+    <section class="resources" id="resources">
+        <div class="section-header">
+            <h2>Your Restorative Resource Guide</h2>
+            <p>Access our educational library and downloadable guides designed to help you live a completely optimized, pain-free life.</p>
+        </div>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <i class="fa fa-file-pdf"></i>
+                <h3>Why Receive Massage?</h3>
+                <a href="#">Download Brochure <i class="fa fa-arrow-right"></i></a>
+            </div>
+            <div class="resource-card">
+                <i class="fa fa-running"></i>
+                <h3>Sports & Recovery Guide</h3>
+                <a href="#">Read Resource <i class="fa fa-arrow-right"></i></a>
+            </div>
+            <div class="resource-card">
+                <i class="fa fa-accessibility-new"></i>
+                <h3>The Glutes & Movement</h3>
+                <a href="#">View Article <i class="fa fa-arrow-right"></i></a>
+            </div>
+            <div class="resource-card">
+                <i class="fa fa-globe"></i>
+                <h3>Maternity/Senior Guides</h3>
+                <a href="#">Available in EN & ES <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Pre-Footer Final Call to Action -->
+    <div class="cta-banner">
+        <h2>Ready to relieve structural pain and restore your mobility?</h2>
+        <p>Book your clinical session securely online via our instant Square Portal link. No pre-payment required.</p>
+        <a href="#pricing" class="btn">Book Your Appointment Now</a>
+    </div>
+
+    <!-- 10. Footer Section Layout -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Life4orceTouch</h4>
+                <p>Restorative, custom, and professional bodywork tailored around your active lifestyle health targets.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-yelp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <p><i class="fa fa-map-marker-alt"></i> 6100 City Avenue<br>Philadelphia, PA 19131</p>
+                <p style="margin-top: 10px;"><i class="fa fa-phone"></i> (267) 253-0197</p>
+                <p><i class="fa fa-envelope"></i> Frank@Life4orceTouch.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Action Portal</h4>
+                <ul>
+                    <li><a href="#services">Our Modalities</a></li>
+                    <li><a href="#pricing">Rates & Package Deals</a></li>
+                    <li><a href="#resources">Educational Downloads</a></li>
+                    <li><a href="#">Secure Square Booking System</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Life4orceTouch. All Rights Reserved. Designed for maximum user conversion.</p>
+        </div>
+    </footer>
+
+    <!-- Tab Logic Scripting Functionality -->
+    <script>
+        function switchTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
